@@ -1,1 +1,2 @@
-rootProject.name = 'add2num-core'
+rootProject.name = "add2num"
+include("add2num-core", "add2num-web")

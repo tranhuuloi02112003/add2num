@@ -2,9 +2,15 @@ package org.example.add2num;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.function.Consumer;
+
 @Slf4j
 public class MyBigNumber {
     public String sum(String firstNumber, String secondNumber) {
+        return sum(firstNumber, secondNumber, null);
+    }
+
+    public String sum(String firstNumber, String secondNumber, Consumer<Step> onStep) {
         int index1 = firstNumber.length() - 1;
         int index2 = secondNumber.length() - 1;
         int carry  = 0;
@@ -30,6 +36,10 @@ public class MyBigNumber {
             }
 
             String currentResult = new StringBuilder(resultRev).reverse().toString();
+
+            if (onStep != null){
+                onStep.accept(new Step(step, digit1, digit2, carry, sum, resultDigit, nextCarry, currentResult));
+            }
 
             if (step == 1) {
                 log.info("\tLưu {} vào kết quả{}.",
